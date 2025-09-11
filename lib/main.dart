@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inspector_app/core/theme/app_theme.dart';
-import 'package:inspector_app/features/home/main_screen.dart';
+import 'package:inspector_app/main_screen.dart';
 
 void main() {
   runApp(MyApp());

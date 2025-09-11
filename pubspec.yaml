@@ -41,6 +41,8 @@ dependencies:
   cherry_toast: ^1.13.0
   font_awesome_flutter: ^10.9.1
   curved_labeled_navigation_bar: ^2.0.6
+  url_launcher: ^6.3.2
+  intl: ^0.20.2
 
 dev_dependencies:
   flutter_test:

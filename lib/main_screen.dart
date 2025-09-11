@@ -3,10 +3,10 @@ import 'package:curved_labeled_navigation_bar/curved_navigation_bar_item.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inspector_app/core/theme/app_theme.dart';
-import 'package:inspector_app/features/home/screens/help_screen.dart';
+import 'package:inspector_app/features/help/screens/help_screen.dart';
 import 'package:inspector_app/features/home/screens/home_screen.dart';
-import 'package:inspector_app/features/home/screens/report_screen.dart';
-import 'package:inspector_app/features/home/screens/setting_screen.dart';
+import 'package:inspector_app/features/report/screens/report_screen.dart';
+import 'package:inspector_app/features/setting/screens/setting_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -22,7 +22,7 @@ class _MainScreenState extends State<MainScreen> {
     const HomeScreen(),
     const ReportScreen(),
     const HelpScreen(),
-    const SettingScreen(),
+    const SettingsScreen(),
   ];
 
   @override
@@ -42,10 +42,6 @@ class _MainScreenState extends State<MainScreen> {
         : AppColors.accent; // curved button
 
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text("Inspector"),
-      ),
       body: pages[currentIndex],
       bottomNavigationBar: CurvedNavigationBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -76,7 +72,7 @@ class _MainScreenState extends State<MainScreen> {
                   ? selectedIconColor
                   : unselectedIconColor,
             ),
-            label: "Report",
+            label: "MyReport",
           ),
           CurvedNavigationBarItem(
             child: Icon(
