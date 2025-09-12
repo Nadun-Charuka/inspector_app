@@ -38,33 +38,25 @@ class HomeScreen extends StatelessWidget {
           );
         },
       ),
-      HomeItem(
-        title: "My Reports",
-        icon: FontAwesomeIcons.fileLines,
-        color: Colors.teal,
-        subtitle: "Track your submitted reports",
-        onTap: () {
-          // TODO: Navigate to My Reports page
-        },
-      ),
-      HomeItem(
-        title: "Emergency Numbers",
-        icon: FontAwesomeIcons.phone,
-        color: Colors.red,
-        subtitle: "Quick access to hotlines",
-        onTap: () {
-          // TODO: Navigate to emergency contacts
-        },
-      ),
-      HomeItem(
-        title: "Tips & Guidelines",
-        icon: FontAwesomeIcons.lightbulb,
-        color: Colors.amber.shade700,
-        subtitle: "Stay safe, know your rights",
-        onTap: () {
-          // TODO: Navigate to safety tips / help articles
-        },
-      ),
+
+      // HomeItem(
+      //   title: "Emergency Numbers",
+      //   icon: FontAwesomeIcons.phone,
+      //   color: Colors.red,
+      //   subtitle: "Quick access to hotlines",
+      //   onTap: () {
+      //     // TODO: Navigate to emergency contacts
+      //   },
+      // ),
+      // HomeItem(
+      //   title: "Tips & Guidelines",
+      //   icon: FontAwesomeIcons.lightbulb,
+      //   color: Colors.amber.shade700,
+      //   subtitle: "Stay safe, know your rights",
+      //   onTap: () {
+      //     // TODO: Navigate to safety tips / help articles
+      //   },
+      // ),
       HomeItem(
         title: "Reputation Score",
         icon: FontAwesomeIcons.star,
@@ -82,6 +74,19 @@ class HomeScreen extends StatelessWidget {
         title: Text("Inspector"),
         centerTitle: true,
         elevation: 0,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(30),
+              child: Image.asset(
+                'assets/images/inspector2.png',
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          SizedBox(width: 10),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),

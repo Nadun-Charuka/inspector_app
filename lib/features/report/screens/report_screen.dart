@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:inspector_app/features/report/screens/create_report.dart';
 import 'package:inspector_app/features/report/screens/report_details.dart';
 
 class ReportScreen extends StatefulWidget {
@@ -188,7 +189,11 @@ class _ReportScreenState extends State<ReportScreen> {
       // Floating Action Button → Create Report
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          // TODO: Navigate to Create Report Screen
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => CreateReportScreen(),
+            ),
+          );
         },
         icon: const Icon(FontAwesomeIcons.plus),
         label: const Text("New Report"),

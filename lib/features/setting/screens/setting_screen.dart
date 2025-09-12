@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:inspector_app/core/theme/theme_provider.dart';
 
-class SettingsScreen extends StatefulWidget {
+class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
   @override
-  State<SettingsScreen> createState() => _SettingsScreenState();
+  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
 }
 
-class _SettingsScreenState extends State<SettingsScreen> {
+class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   bool notificationsOn = true;
 
   // sample text size options
@@ -107,6 +109,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final cs = theme.colorScheme;
     final tt = theme.textTheme;
     final iconSize = IconTheme.of(context).size ?? 24.0;
+    final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
 
     return Scaffold(
       appBar: AppBar(
@@ -154,7 +157,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
               activeColor: cs.primary,
             ),
           ),
-
+          Card(
+            margin: const EdgeInsets.only(bottom: 12),
+            child: SwitchListTile.adaptive(
+              secondary: FaIcon(
+                isDark ? FontAwesomeIcons.moon : FontAwesomeIcons.solidSun,
+                size: iconSize,
+                color: cs.primary,
+              ),
+              title: Text('Dark Mode', style: tt.titleMedium),
+              subtitle: Text(
+                'Switch between light and dark theme',
+                style: tt.bodySmall,
+              ),
+              value: isDark,
+              activeColor: cs.primary,
+              onChanged: (_) => ref.read(themeModeProvider.notifier).toggle(),
+            ),
+          ),
           SettingCard(
             leading: FaIcon(
               FontAwesomeIcons.textHeight,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 // Colors
 class AppColors {
@@ -19,6 +20,11 @@ class AppColors {
 }
 
 class AppTheme {
+  static TextStyle get _appBarTitleStyle => GoogleFonts.poppins(
+    fontSize: 22,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0.5,
+  );
   // Light Theme
   static final ThemeData lightTheme = ThemeData(
     brightness: Brightness.light,
@@ -33,10 +39,11 @@ class AppTheme {
       onError: Colors.white,
     ),
     scaffoldBackgroundColor: AppColors.background,
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       backgroundColor: AppColors.primary,
       foregroundColor: Colors.white,
       elevation: 0,
+      titleTextStyle: _appBarTitleStyle.copyWith(color: Colors.white),
     ),
     iconTheme: const IconThemeData(
       color: AppColors.primary,
@@ -95,10 +102,11 @@ class AppTheme {
       onError: Colors.black,
     ),
     scaffoldBackgroundColor: const Color(0xFF121212),
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       backgroundColor: AppColors.primaryLight,
       foregroundColor: Colors.black,
       elevation: 0,
+      titleTextStyle: _appBarTitleStyle.copyWith(color: Colors.black),
     ),
     iconTheme: const IconThemeData(
       color: AppColors.primaryLight,
